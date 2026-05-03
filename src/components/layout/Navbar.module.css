@@ -1,0 +1,142 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 20px 40px;
+  transition: all 0.3s ease;
+}
+
+.scrolled {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 40px;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logoIcon {
+  font-size: 22px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.logoText {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: -0.5px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.link {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text);
+  transition: color 0.2s;
+  letter-spacing: 0.2px;
+}
+
+.link:hover {
+  color: var(--text-heading);
+}
+
+.ctaSmall {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-heading);
+  background: var(--accent);
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: opacity 0.2s, transform 0.2s;
+  letter-spacing: 0.2px;
+}
+
+.ctaSmall:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.burgerLine, .burgerLineOpen, .burgerLineOpen2, .burgerLineOpen3 {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-heading);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.burgerLineOpen {
+  transform: translateY(7px) rotate(45deg);
+}
+.burgerLineOpen2 {
+  opacity: 0;
+}
+.burgerLineOpen3 {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 16px 24px;
+  }
+  .scrolled {
+    padding: 12px 24px;
+  }
+  .burger {
+    display: flex;
+  }
+  .nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    z-index: -1;
+  }
+  .nav.open {
+    display: flex;
+  }
+  .link {
+    font-size: 24px;
+  }
+  .ctaSmall {
+    font-size: 16px;
+    padding: 14px 32px;
+  }
+}
